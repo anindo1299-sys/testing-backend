@@ -3,15 +3,19 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 from functools import lru_cache
 
 class Setting(BaseSettings):
-    DATABASE_URL: str = "mysql+aiomysql://root:ani2and2is5@127.0.0.1:3307/BackendTestProject"
-    DATABASE_SYNC_URL: str = "mysql+pymysql://root:ani2and2is5@127.0.0.1:3306/BackendTestProject"
+    DATABASE_URL: str
+    DATABASE_SYNC_URL: str
     secret_key: str
-    algorithm: str = "HS256"
+    algorithm: str
     access_token_expire_minutes: int
     API_AUTH_KEY: str
+    TIDB_SSL_CA: str | None = None
 
-    class Config:
-        env_file = ".env"
+    model_config = SettingsConfigDict(
+        env_file=".env",
+        env_file_encoding="utf-8",
+        extra="ignore"
+    )
 
 @lru_cache
 def get_settings():
