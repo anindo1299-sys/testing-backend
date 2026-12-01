@@ -5,7 +5,7 @@ services:
     image: mysql:8.0
     environment:
       MYSQL_ROOT_PASSWORD: ani2and2is5
-      MYSQL_DATABASE: BackendTestProject
+      MYSQL_DATABASE: TiDB-FastAPI-Ecom
     ports:
       - '3306:3306'
     volumes:
