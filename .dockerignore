@@ -1,0 +1,29 @@
+# Git & VCS
+.git/
+.gitignore
+.gitattributes
+
+# Python & virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+venv_linux/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Secrets & local env files (inject via env vars or Docker secrets instead)
+.env
+.env.*
+!.env.example
+
+# Editor, OS, and local data/logs
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.log
+mysql_data/
