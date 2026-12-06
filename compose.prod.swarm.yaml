@@ -44,8 +44,8 @@ services:
     command: >
       sh -c "
       export HOME=/tmp &&
-      export DATABASE_URL=$$(cat /run/secrets/database_url) &&
-      export DATABASE_SYNC_URL=$$(cat /run/secrets/database_sync_url) &&
+      export DATABASE_URL=$$(cat /run/secrets/Database_url_v3) &&
+      export DATABASE_SYNC_URL=$$(cat /run/secrets/database_sync_url_v3) &&
       export SECRET_KEY=$$(cat /run/secrets/secret_key) &&
       export ALGORITHM=$$(cat /run/secrets/algorithm) &&
       export ACCESS_TOKEN_EXPIRE_MINUTES=$$(cat /run/secrets/access_token_expire_minutes) &&
@@ -59,8 +59,8 @@ services:
     volumes:
       - ./:/app
     secrets:
-      - database_url
-      - database_sync_url
+      - Database_url_v3
+      - database_sync_url_v3
       - secret_key
       - algorithm
       - access_token_expire_minutes
@@ -109,8 +109,8 @@ services:
     command: >
       sh -c "
       export HOME=/tmp &&
-      export DATABASE_URL=$$(cat /run/secrets/database_url) &&
-      export DATABASE_SYNC_URL=$$(cat /run/secrets/database_sync_url) &&
+      export DATABASE_URL=$$(cat /run/secrets/Database_url_v3) &&
+      export DATABASE_SYNC_URL=$$(cat /run/secrets/database_sync_url_v3) &&
       export SECRET_KEY=$$(cat /run/secrets/secret_key) &&
       export ALGORITHM=$$(cat /run/secrets/algorithm) &&
       export ACCESS_TOKEN_EXPIRE_MINUTES=$$(cat /run/secrets/access_token_expire_minutes) &&
@@ -124,8 +124,8 @@ services:
     networks:
       - app-network
     secrets:
-      - database_url
-      - database_sync_url
+      - Database_url_v3
+      - database_sync_url_v3
       - secret_key
       - algorithm
       - access_token_expire_minutes
@@ -149,23 +149,23 @@ services:
     command: >
       sh -c "
       export HOME=/tmp &&
-      export DATABASE_URL=$$(cat /run/secrets/database_url) &&
+      export DATABASE_URL=$$(cat /run/secrets/Database_url_v3) &&
       python -c 'import socket, time; [ time.sleep(1) for _ in range(30) if not (lambda: True)() ]' ;
       exec alembic upgrade head
       "
     networks:
       - app-network
     secrets:
-      - database_url
+      - Database_url_v3
     deploy:
       restart_policy:
         condition: none
 
 
 secrets:
-  database_url:
+  Database_url_v3:
     external: true
-  database_sync_url:
+  database_sync_url_v3:
     external: true
   secret_key:
     external: true
