@@ -1,5 +1,8 @@
+import sys
+import ssl
 import asyncio
 from logging.config import fileConfig
+from urllib.parse import parse_qs, urlparse
 
 from sqlalchemy import pool
 from sqlalchemy.engine import Connection
@@ -66,15 +69,18 @@ def do_run_migrations(connection: Connection) -> None:
 
 
 async def run_async_migrations() -> None:
-    """In this scenario we need to create an Engine
-    and associate a connection with the context.
+    url = config.get_main_option("sqlalchemy.url") or ""
+    parsed = urlparse(url)
+    query = parse_qs(parsed.query)
 
-    """
+    ssl_ca = query.get("ssl_ca", [None])[0]
+    ssl_ctx = ssl.create_default_context(cafile=ssl_ca) if (ssl_ca and os.path.exists(ssl_ca)) else ssl.create_default_context()
 
     connectable = async_engine_from_config(
         config.get_section(config.config_ini_section, {}),
         prefix="sqlalchemy.",
         poolclass=pool.NullPool,
+        connect_args={"ssl": ssl_ctx},
     )
 
     async with connectable.connect() as connection:
@@ -85,9 +91,9 @@ async def run_async_migrations() -> None:
 
 def run_migrations_online() -> None:
     """Run migrations in 'online' mode."""
-
+    if sys.platform.startswith("win"):
+        asyncio.set_event_loop_policy(asyncio.WindowsSelectorEventLoopPolicy())
     asyncio.run(run_async_migrations())
-
 
 if context.is_offline_mode():
     run_migrations_offline()

@@ -88,8 +88,8 @@ services:
       dockerfile: Dockerfile
     command: alembic upgrade head
     environment:
-      DATABASE_URL: mysql+aiomysql://root:ani2and2is5@db:3306/BackendTestProject
-      DATABASE_SYNC_URL: mysql+pymysql://root:ani2and2is5@db:3306/BackendTestProject
+      DATABASE_URL: mysql+aiomysql://xn1x3uCU1YRzjbR.root:W5iKF3Z5Q8j8Vevo@gateway01.ap-southeast-1.prod.aws.tidbcloud.com:4000/TiDB-FastAPI-Ecom
+      DATABASE_SYNC_URL: mysql+pymysql://xn1x3uCU1YRzjbR.root:W5iKF3Z5Q8j8Vevo@gateway01.ap-southeast-1.prod.aws.tidbcloud.com:4000/TiDB-FastAPI-Ecom
     depends_on:
       db:
         condition: service_healthy
