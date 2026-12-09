@@ -16,16 +16,7 @@ from core.config import get_settings
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    redis_url = os.getenv("REDIS_URL")
-    redis_client = None
-    if redis_url:
-        redis_client = redis.from_url(redis_url)
-        FastAPICache.init(RedisBackend(redis_client), prefix="fastapi-cache")
-
     yield
-
-    if redis_client:
-        await redis_client.aclose()
 
 
 
