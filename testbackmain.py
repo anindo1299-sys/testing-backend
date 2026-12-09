@@ -1,3 +1,4 @@
+import os
 import uvicorn
 from fastapi import FastAPI, Request, status
 from fastapi.middleware.cors import CORSMiddleware
@@ -15,14 +16,16 @@ from core.config import get_settings
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    redis_client = redis.Redis(
-        host="redis-queue",
-        port=6379,
-        db=0
-    )
-    FastAPICache.init(RedisBackend(redis_client), prefix="fastapi-cache")
+    redis_url = os.getenv("REDIS_URL")
+    redis_client = None
+    if redis_url:
+        redis_client = redis.from_url(redis_url)
+        FastAPICache.init(RedisBackend(redis_client), prefix="fastapi-cache")
+
     yield
-    await redis_client.close()
+
+    if redis_client:
+        await redis_client.aclose()
 
 
 
@@ -31,6 +34,15 @@ app = FastAPI(
     version="1.0",
     lifespan=lifespan
 )
+
+
+allowed_origins = [
+    "http://localhost:5173",
+]
+
+frontend_url = os.getenv("FRONTEND_URL")
+if frontend_url:
+    allowed_origins.append(frontend_url.rstrip("/"))
 
 
 app.add_middleware(
