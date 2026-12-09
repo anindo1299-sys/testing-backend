@@ -16,7 +16,16 @@ from core.config import get_settings
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    yield
+    redis_url = os.getenv("REDIS_URL")
+    if not redis_url:
+        raise RuntimeError("REDIS_URL environment variable is not set")
+
+    redis_client = redis.from_url(redis_url)
+    FastAPICache.init(RedisBackend(redis_client), prefix="fastapi-cache")
+    try:
+        yield
+    finally:
+        await redis_client.aclose()
 
 
 
