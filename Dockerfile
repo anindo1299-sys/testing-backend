@@ -33,4 +33,4 @@ USER appuser
 
 # 7. Exec-form CMD so Celery receives SIGTERM directly on shutdown
 # Replace `app.celery_app` with your actual Celery app module path if different
-CMD ["celery", "-A", "app.celery_app", "worker", "--loglevel=info"]
+CMD ["celery", "-A", "worker:celery_app", "worker", "--loglevel=info"]
