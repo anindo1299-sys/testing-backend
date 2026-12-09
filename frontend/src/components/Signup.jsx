@@ -15,7 +15,7 @@ export default function Sifnup() {
             await UserApi.singup(username, password);
             navigate("/login", {state: {singupSuccess: true} })
         } catch (err) {
-            setError(`Signup faild. Trry a diffrent username. &{err}`)
+            setError(`Signup faild. Try a diffrent username. &{err}`)
         }
     };
 
