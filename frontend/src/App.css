@@ -9,7 +9,7 @@
 }
 .nav-brand { font-size: 1.5rem; font-weight: bold; }
 .nav-links { display: flex; gap: 0.3rem;}
-.nav-links a { margin-left: 1.4rem; text-decoration: none; color: #333; font-weight: 500; flex: 1;}
+.nav-links a { margin-left: 1.4rem; text-decoration: none; color: #333; font-weight: 500; flex: 1; font-size: 1 rem;}
 .nav-links a.active { color: #007bff; }
 
 .page-title { margin-bottom: 2rem; }
