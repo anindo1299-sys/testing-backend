@@ -27,3 +27,4 @@ venv_linux/
 Thumbs.db
 *.log
 mysql_data/
+.env.prod

@@ -8,7 +8,8 @@
   box-shadow: 0 2px 4px rgba(0,0,0,0.1);
 }
 .nav-brand { font-size: 1.5rem; font-weight: bold; }
-.nav-links a { margin-left: 1.5rem; text-decoration: none; color: #333; font-weight: 500; }
+.nav-links { display: flex; gap: 0.3rem;}
+.nav-links a { margin-left: 1.4rem; text-decoration: none; color: #333; font-weight: 500; flex: 1;}
 .nav-links a.active { color: #007bff; }
 
 .page-title { margin-bottom: 2rem; }
